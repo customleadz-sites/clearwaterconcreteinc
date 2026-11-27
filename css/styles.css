@@ -1041,3 +1041,13 @@ a.contact-card:hover { border-color: var(--accent); }
   .nav .nav-cta .btn { --pad-y: .85rem; }
 }
 @media (max-width: 940px) { .nav > a, .nav .drop > a { line-height: 1.15; padding: .7rem 0; } .drop-menu a { line-height: 1.15; } }
+
+/* ---------- Home hero on computers (2026-11-27): sized to the window so the trust strip shows on load ---------- */
+@media (min-width: 901px) {
+  .hx { min-height: clamp(470px, calc(100vh - 152px), 820px); }
+  .hx-inner { padding-block: clamp(22px, 4.6vh, 90px) clamp(16px, 2.8vh, 40px); }
+  .hx h1 { font-size: clamp(3rem, min(7.4vw, 11.2vh), 6.8rem); }
+  .hx .lead { margin-top: clamp(.7rem, 1.8vh, 1.2rem); }
+  .hx .hero-actions { margin-top: clamp(.9rem, 2.4vh, 1.5rem); }
+  .hx-tab { padding-block: clamp(.7rem, 1.7vh, 1.05rem) clamp(.85rem, 2vh, 1.3rem); }
+}
