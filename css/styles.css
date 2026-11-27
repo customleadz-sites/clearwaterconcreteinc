@@ -995,3 +995,49 @@ a.contact-card:hover { border-color: var(--accent); }
 .cta-band.reach h2 { font-weight: 600; }
 .cta-band.reach .contact-cards b { font-weight: 600; }
 .cta-band.reach .contact-cards a, .cta-band.reach .contact-cards div { background: linear-gradient(120deg, rgba(255,255,255,.1) 0%, rgba(255,255,255,.03) 100%); border-color: rgba(255,255,255,.16); }
+
+/* ---------- Trust strip on phones (2026-11-27): three columns side by side, icon over label ---------- */
+@media (max-width: 700px) {
+  .trust-strip .wrap { grid-template-columns: repeat(3, 1fr); gap: 0; padding-block: .85rem; }
+  .trust-strip .t { flex-direction: column; justify-content: flex-start; align-items: center; gap: .4rem; text-align: center; font-size: .6rem; letter-spacing: .1em; line-height: 1.35; padding: .1rem .35rem; }
+  .trust-strip .t + .t { border-left: 1px solid rgba(255,255,255,.16); }
+  .trust-strip .t svg { width: 18px; height: 18px; }
+  .trust-strip .t .stars { font-size: .82rem; line-height: 18px; letter-spacing: .02em; }
+}
+
+/* ---------- Service tiles on phones (2026-11-27): less text on the photo. Name + arrow only, two per row ---------- */
+@media (max-width: 600px) {
+  .svc-grid { gap: 10px; }
+  .svc-card, .svc-card.wide { grid-column: span 6; min-height: 168px; }
+  .svc-card:last-child:nth-child(odd) { grid-column: span 12; }
+  .svc-card .k, .svc-card p { display: none; }
+  .svc-card .in { padding: .8rem .85rem .75rem; display: flex; align-items: flex-end; justify-content: space-between; gap: .5rem; }
+  .svc-card h3 { font-size: 1.32rem; line-height: 1; margin: 0; }
+  .svc-card .go { margin: 0; font-size: 0; gap: 0; flex: none; }
+  .svc-card .go::after { font-size: 1.05rem; }
+  .svc-card::before { background: linear-gradient(180deg, rgba(4,29,44,0) 40%, rgba(4,29,44,.88) 100%); }
+}
+
+/* ---------- Services dropdown (2026-11-27): "All Services" first; on phones it opens on tap with an arrow ---------- */
+.drop-menu a.drop-all { color: var(--accent); border-bottom: 1px solid var(--line); border-radius: 3px 3px 0 0; margin-bottom: .3rem; }
+@media (max-width: 940px) {
+  .nav .drop > a { justify-content: space-between; }
+  .nav .drop > a svg { display: block; width: 18px; height: 18px; color: var(--accent); transform: none; }
+  .nav .drop.open > a svg { transform: rotate(180deg); }
+  .nav .drop:hover > a svg, .nav .drop:focus-within > a svg { transform: none; }
+  .nav .drop.open:hover > a svg, .nav .drop.open:focus-within > a svg { transform: rotate(180deg); }
+  .nav .drop .drop-menu { display: none; }
+  .nav .drop.open .drop-menu { display: block; }
+  .drop-menu a.drop-all { border-bottom: 0; margin-bottom: 2px; }
+}
+/* Phone menu: tighter rows so the two buttons show without scrolling (2026-11-27) */
+@media (max-width: 940px) {
+  .nav { padding: .2rem var(--gutter) 1.5rem; }
+  .nav > a, .nav .drop > a { font-size: 1.35rem; padding: .62rem 0; }
+  .nav .drop > a svg { width: 16px; height: 16px; }
+  .drop-menu { padding: .2rem 0 .4rem; }
+  .drop-menu a { font-size: 1.05rem; padding: .38rem 0 .38rem .9rem; }
+  .nav .nav-cta { margin-top: 1rem; gap: .55rem; }
+  .nav .nav-cta .btn { --pad-y: .85rem; }
+}
+@media (max-width: 940px) { .nav > a, .nav .drop > a { line-height: 1.15; padding: .7rem 0; } .drop-menu a { line-height: 1.15; } }

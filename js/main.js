@@ -17,7 +17,19 @@
     var open = document.body.classList.toggle('nav-open');
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
-  document.querySelectorAll('.nav a').forEach(function (a) { a.addEventListener('click', close); });
+  // Phone menu: tapping "Services" opens its list instead of leaving the page.
+  var top = document.querySelector('.nav .drop-top');
+  var isPhoneMenu = function () { return innerWidth <= 940; };
+  if (top) top.addEventListener('click', function (e) {
+    if (!isPhoneMenu()) return;
+    e.preventDefault();
+    var open = top.parentNode.classList.toggle('open');
+    top.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.querySelectorAll('.nav a').forEach(function (a) {
+    if (a === top) { a.addEventListener('click', function () { if (!isPhoneMenu()) close(); }); return; }
+    a.addEventListener('click', close);
+  });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   addEventListener('resize', function () { if (innerWidth > 940) close(); });
 })();
