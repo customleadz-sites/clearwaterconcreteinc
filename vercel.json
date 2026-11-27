@@ -1,0 +1,100 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/flat-work",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/decorative",
+      "destination": "/stamped",
+      "permanent": true
+    },
+    {
+      "source": "/colored",
+      "destination": "/stamped",
+      "permanent": true
+    },
+    {
+      "source": "/exposed-aggragate",
+      "destination": "/stamped",
+      "permanent": true
+    },
+    {
+      "source": "/decorative-cutting",
+      "destination": "/stamped",
+      "permanent": true
+    },
+    {
+      "source": "/polishing",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-collections/:path*",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/reviews",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "clearwaterconcreteinc.vercel.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/css/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/js/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
+  ]
+}
